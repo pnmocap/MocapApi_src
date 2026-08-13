@@ -1,0 +1,6 @@
+[submodule "third_part/json"]
+	path = third_part/json
+	url = https://github.com/nlohmann/json.git
+[submodule "third_part/glm"]
+	path = third_part/glm
+	url = https://github.com/g-truc/glm.git

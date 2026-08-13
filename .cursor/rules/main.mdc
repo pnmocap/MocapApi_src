@@ -1,0 +1,28 @@
+---
+name: main
+description: 这是该项目的最核心规则
+---
+
+# Overview
+
+这是一个主要由C++ 写的工程采用cmake 构建
+# src中是主要代码
+## src\MocapApi
+实现接收来在服务器端发送来的消息，且支持向服务器端发送相关命令。依赖于src\libdu中的一些封装
+
+## src\libdu
+主要封装了libuv
+
+## src\demo
+实现了 unity3d 和 unreal 4 的两个样例
+
+## src\test
+面向MocapApi 用户接口的，测试
+## src\unittest
+单元测试的基础设施
+
+# samples 是样例代码
+## wtl
+是一个基于wtl的项目
+## terminal
+是一个基于控制台的交互的样例

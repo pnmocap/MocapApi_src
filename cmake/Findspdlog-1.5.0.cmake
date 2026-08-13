@@ -1,0 +1,5 @@
+add_library(spdlog INTERFACE IMPORTED GLOBAL)
+target_include_directories(spdlog INTERFACE ${CMAKE_SOURCE_DIR}/third_part/spdlog-1.5.0/include)
+if (ANDROID)
+    target_link_libraries(spdlog INTERFACE log)
+endif()

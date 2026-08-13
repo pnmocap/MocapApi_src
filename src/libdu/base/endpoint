@@ -1,0 +1,21 @@
+#pragma once
+
+#include "boostex.h"
+
+namespace std {
+    template<>
+    struct hash<boost::asio::ip::udp::endpoint>
+    {
+        size_t operator ()(const boost::asio::ip::udp::endpoint & endpoint_) const
+        {
+            return boostex::hash(endpoint_);
+        }
+    };
+}
+
+namespace libdu{
+    namespace base {
+        using endpoint = boost::asio::ip::udp::endpoint;
+
+    }
+}

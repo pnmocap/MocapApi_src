@@ -1,0 +1,36 @@
+#pragma once
+
+#ifdef WIN32
+#include <conio.h>
+#else
+#include <termios.h>
+#include <unistd.h>
+#endif
+
+namespace conio {
+#ifdef WIN32
+int getch(void) {
+  return ::_getch();
+}
+#else
+class TcAttrGuard {
+ public:
+  TcAttrGuard() {
+    struct ::termios term;
+    ::tcgetattr(STDIN_FILENO, &term);
+    term.c_lflag &= ~(ICANON | ECHO);
+    ::tcsetattr(STDIN_FILENO, TCSANOW, &term);
+  }
+  ~TcAttrGuard() {
+    struct termios term;
+    tcgetattr(STDIN_FILENO, &term);
+    term.c_lflag |= (ICANON | ECHO);
+    tcsetattr(STDIN_FILENO, TCSANOW, &term);
+  }
+};
+int getch(void) {
+  TcAttrGuard tcAttrGuard;
+  return ::getchar();
+}
+#endif
+}

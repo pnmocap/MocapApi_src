@@ -1,0 +1,4 @@
+set(WTL10_10320_RELEASE_DIR ${CMAKE_SOURCE_DIR}/third_part/WTL10_10320_Release)
+add_library(WTL10 INTERFACE IMPORTED GLOBAL)
+target_include_directories(WTL10 INTERFACE ${WTL10_10320_RELEASE_DIR}/include)
+

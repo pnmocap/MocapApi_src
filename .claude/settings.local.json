@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command \"Get-Content ''c:\\\\work\\\\mocapapi\\\\master\\\\doc\\\\dev\\\\MocapApi双向通信方案.md''\")",
+      "Bash(powershell -Command \"Get-Content ''c:\\\\work\\\\mocapapi\\\\master\\\\doc\\\\user\\\\MocapApi_zh.md'' | Select-Object -First 200\")",
+      "Bash(python3 fix_cache.py)",
+      "Bash(python fix_cache.py)",
+      "Bash(find /c/work/mocapapi/master -type f -name MocapCApi.*)",
+      "Bash(python tools/analyze_frame_stability.py \"v143/src/MocapApi/bvh_replay_log.csv\")",
+      "Bash(pip install:*)",
+      "Bash(python -m pip install matplotlib)",
+      "Bash(.venv/Scripts/python -c \"import PyQt5\")",
+      "Bash(.venv/Scripts/python -c \"import PySide2\")",
+      "Bash(.venv/Scripts/python -c \"import wx\")",
+      "Bash(.venv/Scripts/pip install:*)",
+      "Bash(.venv/Scripts/python -c \"import PyQt5; print\\(''ok''\\)\")",
+      "Bash(.venv/Scripts/python -c \"import sys; print\\(sys.executable\\); print\\(sys.path\\)\")",
+      "Bash(\"C:/Users/locos/AppData/Local/Python/pythoncore-3.9-64/python.exe\" -c \"import tkinter; print\\(''tkinter ok''\\)\")",
+      "Bash(.venv/Scripts/python -c \"import PyQt5; print\\(''PyQt5 ok''\\)\")",
+      "Bash(.venv/Scripts/python tools/analyze_frame_stability.py \"v143/src/MocapApi/bvh_replay_log.csv\")",
+      "Bash(.venv/Scripts/python -c \":*)"
+    ]
+  }
+}

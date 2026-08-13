@@ -1,0 +1,107 @@
+﻿#pragma once
+
+#include <cstdint>
+
+namespace data_version { 
+namespace internal {
+template<typename _VerTy>
+bool data_version_ge(const _VerTy & l, const _VerTy & r) { 
+  if ( l._major > r._major ) { 
+    return true;
+  } else if ( l._major < r._major ) { 
+    return false;
+  } else if ( l._minor > r._minor ) { 
+    return true;
+  } else if ( l._minor < r._minor ) { 
+    return false;
+  } else if ( l._revision > r._revision ) {
+    return true;
+  } else if ( l._revision < r._revision ) {
+    return false;
+  } else  { 
+    return l._build >= r._build;
+  }
+}
+template<typename _VerTy>
+bool data_version_le(const _VerTy & l, const _VerTy & r) { 
+  if ( l._major < r._major ) {
+    return true;
+  } else if ( l._major > r._major ) {
+    return false;
+  } else if ( l._minor < r._minor ) {
+    return true;
+  } else if ( l._minor > r._minor ) {
+    return false;
+  } else if ( l._revision < r._revision ) {
+    return true;
+  } else if ( l._revision > r._revision ) {
+    return false;
+  } else {
+    return l._build <= r._build;
+  }
+}
+template<typename _VerTy>
+bool data_version_l(const _VerTy & l, const _VerTy & r) { 
+  if ( l._major < r._major ) {
+    return true;
+  } else if ( l._major > r._major ) {
+    return false;
+  } else if ( l._minor < r._minor ) {
+    return true;
+  } else if ( l._minor > r._minor ) {
+    return false;
+  } else if ( l._revision < r._revision ) {
+    return true;
+  } else if ( l._revision > r._revision ) {
+    return false;
+  } else {
+    return l._build < r._build;
+  }
+}
+
+inline uint32_t version(uint8_t major_,
+  uint8_t minor_,
+  uint8_t revision_,
+  uint8_t build_) { 
+  return (uint32_t(major_) << 24) |
+    (uint32_t(minor_) << 16) |
+    (uint32_t(revision_) << 8) | 
+    build_;
+}
+}
+}
+
+#pragma pack(push, 1)
+union DataVersion { 
+  uint32_t _value;
+  struct {
+    uint8_t _build;
+    uint8_t _revision;
+    uint8_t _minor;
+    uint8_t _major;
+  } _version;
+
+  DataVersion(uint8_t major_, 
+    uint8_t minor_, 
+    uint8_t revision_, 
+    uint8_t build_) 
+  : _value(data_version::internal::version(
+    major_, minor_, revision_, build_)){
+  }
+
+  bool operator>=(const DataVersion & other) const { 
+    return data_version::internal::data_version_ge(_version, other._version);
+  }
+  bool operator<=(const DataVersion & other) const { 
+    return data_version::internal::data_version_le(_version, other._version);
+  }
+  bool operator<(const DataVersion & other) const { 
+    return data_version::internal::data_version_l(_version, other._version);
+  }
+};
+
+
+
+
+
+#pragma pack(pop)

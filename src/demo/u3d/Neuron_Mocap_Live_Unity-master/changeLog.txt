@@ -1,0 +1,17 @@
+用于Unity端接收MocapAPI的数据的Demo程序。
+基于MocapAPI通讯协议。
+接收AliceServer或Axis Studio中的动捕数据，获取BVH（人体动作模型）
+
+更新于2024年1月20日
+1、在旧版基础上增加了其他数据的处理。
+2、新增其他数据，例如PWR 刚体、散点等。这些数据需要发送端打开数据才会有。
+
+注意事项：
+1、轴向：
+Unity端轴向为YXZ，发送端如果以YXZ发送，数据正常。
+若以其他轴向发送，需要调整Unity的旋转姿态。
+2、具体根据MocapApi.cs脚本实现功能调用，需要查看对应文档。
+例如想要调用PWR（光惯混合追踪道具）的位置和姿态时:
+①需要先调用IMCPAliceHub.AliceHub.GetPWRList([In, Out]ulong[] pHandles, ref uint nHandles);然后pHandles, 数据传入空值，接收nHandles的数量随便定义一个。
+②上面函数返回nHandles数量，然后再调用这个函数，nHandles参数填入刚才返回的数量。将会返回具体的pHandles。
+③此时可以调用 IMCPPWR.PWR中的函数，例如 public EMCPError GetPWRId(ref uint id, ulong handle)，填入handle（第二步中的pHandles），将会返回id。
